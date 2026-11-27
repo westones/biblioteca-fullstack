@@ -15,3 +15,7 @@ export function actualizarSocio(id: string, datos: DatosSocio) {
     body: JSON.stringify({ id, ...datos }),
   })
 }
+
+export function eliminarSocio(id: string) {
+  return apiFetch<null>(`/socios/${id}`, { method: 'DELETE' })
+}
