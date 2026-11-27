@@ -8,6 +8,7 @@ import { Libros } from './pages/Libros'
 import { Login } from './pages/Login'
 import { NotFound } from './pages/NotFound'
 import { Perfil } from './pages/Perfil'
+import { SocioEditar } from './pages/SocioEditar'
 import { SocioNuevo } from './pages/SocioNuevo'
 import { Socios } from './pages/Socios'
 
@@ -23,6 +24,7 @@ function App() {
           <Route path="libros/:id/editar" element={<LibroEditar />} />
           <Route path="socios" element={<Socios />} />
           <Route path="socios/nuevo" element={<SocioNuevo />} />
+          <Route path="socios/:id/editar" element={<SocioEditar />} />
           <Route path="perfil" element={<Perfil />} />
         </Route>
       </Route>

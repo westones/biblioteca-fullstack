@@ -7,3 +7,11 @@ export function crearSocio(datos: DatosSocio) {
     body: JSON.stringify(datos),
   })
 }
+
+export function actualizarSocio(id: string, datos: DatosSocio) {
+  // El backend espera el id dentro del cuerpo, no en la URL
+  return apiFetch<{ msg: string; socio: Socio }>('/socios', {
+    method: 'PUT',
+    body: JSON.stringify({ id, ...datos }),
+  })
+}
