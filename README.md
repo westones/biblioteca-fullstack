@@ -23,7 +23,8 @@ lleva logo, avatar y salida; el sidebar agrupa el menú y marca la sección acti
 se piden a la API con el hook `useGet`: cada listado muestra el contador sobre el total, los
 estados de carga y error, y un mensaje cuando no hay datos. Los dos recursos ya tienen su alta
 (`/libros/nuevo` y `/socios/nuevo`) con formularios que comparten los mismos campos; en libros
-también está la edición. Las acciones de editar y eliminar de socio llegan en los próximos commits.
+también está la edición. Las acciones de cada fila son las mismas en los dos listados y eliminar
+pregunta antes en un diálogo propio. Falta la búsqueda con debounce.
 
 ## API
 

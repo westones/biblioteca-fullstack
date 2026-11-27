@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { AccionesLibro } from '../components/AccionesLibro'
+import { Acciones } from '../components/Acciones'
 import { Aviso } from '../components/Aviso'
 import { Cabecera, Contador } from '../components/CabeceraListado'
+import { DialogoConfirmacion } from '../components/DialogoConfirmacion'
 import { EnlaceBoton } from '../components/EnlaceBoton'
 import { Estado } from '../components/Estado'
 import { Tabla, Td, Th } from '../components/Tabla'
@@ -14,25 +15,31 @@ import type { Libro, Listado } from '../types/api'
 
 export function Libros() {
   const { data, loading, error, recargar } = useGet<Listado<Libro>>('/libros')
-  const [borrando, setBorrando] = useState<string | null>(null)
+  const [aEliminar, setAEliminar] = useState<Libro | null>(null)
+  const [borrando, setBorrando] = useState(false)
   const [errorBorrado, setErrorBorrado] = useState<string | null>(null)
   const libros = data?.data ?? []
   const total = data?.meta.total ?? 0
 
-  const handleEliminar = async (libro: Libro) => {
-    // Borrar no se deshace, así que se pregunta antes
-    if (!window.confirm(`¿Eliminar «${libro.titulo}»?`)) return
+  const cancelar = () => {
+    if (!borrando) setAEliminar(null)
+  }
 
-    setBorrando(libro._id)
+  const eliminar = async () => {
+    if (!aEliminar) return
+
+    setBorrando(true)
     setErrorBorrado(null)
 
     try {
-      await eliminarLibro(libro._id)
+      await eliminarLibro(aEliminar._id)
+      setAEliminar(null)
       recargar()
     } catch (err) {
       setErrorBorrado(err instanceof Error ? err.message : 'No se pudo eliminar el libro')
+      setAEliminar(null)
     } finally {
-      setBorrando(null)
+      setBorrando(false)
     }
   }
 
@@ -81,10 +88,10 @@ export function Libros() {
                   </Estado>
                 </Td>
                 <Td>
-                  <AccionesLibro
-                    libro={libro}
-                    borrando={borrando === libro._id}
-                    onEliminar={handleEliminar}
+                  <Acciones
+                    editar={`/libros/${libro._id}/editar`}
+                    borrando={borrando && aEliminar?._id === libro._id}
+                    onEliminar={() => setAEliminar(libro)}
                   />
                 </Td>
               </tr>
@@ -92,6 +99,19 @@ export function Libros() {
           </tbody>
         </Tabla>
       )}
+
+      <DialogoConfirmacion
+        abierto={aEliminar !== null}
+        titulo="Eliminar libro"
+        mensaje={
+          aEliminar
+            ? `¿Eliminar «${aEliminar.titulo}»? Esta acción no se puede deshacer.`
+            : ''
+        }
+        confirmando={borrando}
+        onCancelar={cancelar}
+        onConfirmar={eliminar}
+      />
     </section>
   )
 }
