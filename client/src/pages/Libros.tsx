@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Acciones } from '../components/Acciones'
 import { Aviso } from '../components/Aviso'
+import { Buscador } from '../components/Buscador'
 import { Cabecera, Contador } from '../components/CabeceraListado'
 import { DialogoConfirmacion } from '../components/DialogoConfirmacion'
 import { EnlaceBoton } from '../components/EnlaceBoton'
@@ -9,12 +10,17 @@ import { Tabla, Td, Th } from '../components/Tabla'
 import { Texto } from '../components/Texto'
 import { TituloPagina } from '../components/TituloPagina'
 import { Vacio } from '../components/Vacio'
+import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useGet } from '../hooks/useGet'
 import { eliminarLibro } from '../services/libros'
 import type { Libro, Listado } from '../types/api'
 
 export function Libros() {
-  const { data, loading, error, recargar } = useGet<Listado<Libro>>('/libros')
+  const [texto, setTexto] = useState('')
+  // El backend busca por título con ?q=; con el texto vacío vuelve el listado completo
+  const busqueda = useDebouncedValue(texto, 400)
+  const ruta = busqueda ? `/libros?q=${encodeURIComponent(busqueda)}` : '/libros'
+  const { data, loading, error, recargar } = useGet<Listado<Libro>>(ruta)
   const [aEliminar, setAEliminar] = useState<Libro | null>(null)
   const [borrando, setBorrando] = useState(false)
   const [errorBorrado, setErrorBorrado] = useState<string | null>(null)
@@ -57,12 +63,23 @@ export function Libros() {
         <EnlaceBoton to="/libros/nuevo">Nuevo libro</EnlaceBoton>
       </Cabecera>
 
+      <Buscador
+        etiqueta="Buscar por título"
+        valor={texto}
+        onChange={setTexto}
+        placeholder="Ej.: Cien años de soledad"
+      />
+
       {loading && <Texto>Cargando libros…</Texto>}
       {error && <Aviso>No se pudieron cargar los libros: {error}</Aviso>}
       {errorBorrado && <Aviso role="alert">{errorBorrado}</Aviso>}
 
       {!loading && !error && libros.length === 0 && (
-        <Vacio>No hay libros cargados todavía.</Vacio>
+        <Vacio>
+          {busqueda
+            ? `No hay libros que coincidan con «${busqueda}».`
+            : 'No hay libros cargados todavía.'}
+        </Vacio>
       )}
 
       {!loading && !error && libros.length > 0 && (

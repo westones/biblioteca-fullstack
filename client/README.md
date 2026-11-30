@@ -24,7 +24,9 @@ se piden a la API con el hook `useGet`: cada listado muestra el contador sobre e
 estados de carga y error, y un mensaje cuando no hay datos. Los dos recursos ya tienen su alta
 (`/libros/nuevo` y `/socios/nuevo`) con formularios que comparten los mismos campos; en libros
 también está la edición. Las acciones de cada fila son las mismas en los dos listados y eliminar
-pregunta antes en un diálogo propio. Falta la búsqueda con debounce.
+pregunta antes en un diálogo propio. El listado de libros se filtra por título mientras se escribe:
+la petición sale 400 ms después de la última tecla y la anterior se cancela. Falta la búsqueda de
+socios.
 
 ## API
 
