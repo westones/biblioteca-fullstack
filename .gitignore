@@ -1,19 +1,18 @@
-# Documentación interna del repositorio (reglas y notas de trabajo)
-docs/
+# Dependencias
+node_modules/
 
-# Dependencias y build
-node_modules
-dist
-dist-ssr
-*.local
+# Variables de entorno
+.env
+.env.*
+!.env.example
 
 # Logs
-logs
+logs/
 *.log
-npm-debug.log*
 
-# Editores y sistema
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
+# Compilados
+dist/
+
+# Herramientas locales del editor
+.vscode/
+.atl/

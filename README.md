@@ -1,39 +1,81 @@
-# Proyecto final
+# Biblioteca
 
-Frontend de la biblioteca, hecho con React y TypeScript. Va a consumir la API REST del curso
-(Node + Express) para gestionar libros y socios.
+Proyecto de DAW: una API REST para gestionar libros, socios y préstamos, y su cliente web.
 
-## Cómo ejecutarlo
+- `server/`: API con Node, Express, Mongoose y MongoDB. Incluye autenticación con JWT,
+  validación, tests y documentación Swagger.
+- `client/`: interfaz con React, TypeScript y Vite. Consume la API y usa la cookie de sesión.
+
+## Requisitos
+
+- Node 20.19 o superior.
+- MongoDB (Atlas o local). El borrado en cascada usa transacciones, así que necesita un
+  replica set; Atlas ya lo es.
+
+## Arrancar el servidor
 
 ```bash
+cd server
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-La app queda en `http://localhost:5173`.
+Hay que editar `MONGODB_URI` y `JWT_SECRET` en el `.env`. El servidor queda en
+`http://localhost:3000` y la documentación en `http://localhost:3000/docs`.
 
-## Estado
+## Arrancar el cliente
 
-Proyecto base con Vite, React y TypeScript, tema de Emotion, router con páginas de inicio, libros,
-socios, perfil y 404, layout privado con navbar y sidebar, login real contra la API con la sesión
-en la cookie httpOnly, rutas privadas con redirección al login y cierre de sesión desde la navbar.
+```bash
+cd client
+cp .env.example .env
+npm install
+npm run dev
+```
 
-El perfil muestra los datos que devuelve `/api/auth/profile`, con avatar de iniciales. La navbar
-lleva logo, avatar y salida; el sidebar agrupa el menú y marca la sección activa. Libros y socios
-se piden a la API con el hook `useGet`: cada listado muestra el contador sobre el total, los
-estados de carga y error, y un mensaje cuando no hay datos. Los dos recursos ya tienen su alta
-(`/libros/nuevo` y `/socios/nuevo`) con formularios que comparten los mismos campos; en libros
-también está la edición. Las acciones de cada fila son las mismas en los dos listados y eliminar
-pregunta antes en un diálogo propio. Falta la búsqueda con debounce.
+La aplicación queda en `http://localhost:5173`. El `.env` del cliente solo contiene
+`VITE_API_URL`; si no se crea, apunta a `http://localhost:3000`.
 
-## API
+También se pueden lanzar los dos desde la raíz, cada uno en su terminal:
 
-El cliente HTTP apunta por defecto a `http://localhost:3000`. Para usar otra URL, definí
-`VITE_API_URL` en un archivo `.env` en la raíz del proyecto.
+```bash
+npm run dev:server
+npm run dev:client
+```
 
 ## Usuario de prueba
 
-Con el backend levantado:
+El seed de la base de datos no crea usuarios. Se puede registrar uno con
+`POST /api/auth/register` o usar el que ya existe en Atlas:
 
 - Correo: `alumno@biblioteca.local`
 - Contraseña: `Biblioteca2026`
+
+## Tests
+
+```bash
+cd server
+npm test
+npm run test:coverage
+```
+
+El cliente se comprueba con:
+
+```bash
+cd client
+npm run build
+npm run lint
+```
+
+## Documentación
+
+- API: Swagger en `/docs` y la explicación completa en `server/README.md`.
+- Cliente: `client/README.md`.
+
+## Notas de despliegue
+
+- En producción, `VITE_API_URL` debe apuntar a la URL pública de la API y esa URL tiene
+  que estar en `CORS_ORIGINS` del servidor.
+- La cookie del JWT usa `sameSite: 'strict'`. Si el cliente y la API quedan en dominios
+  distintos, la cookie no se envía; conviene servirlos bajo el mismo dominio o ajustar
+  la configuración de la cookie.
