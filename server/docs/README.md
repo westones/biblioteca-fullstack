@@ -1,0 +1,24 @@
+# Documentación
+
+- `guias/`: enunciados de la práctica.
+  - `1. Proyecto API NODE EXPRESS.pdf`
+  - `3-4- Modelos y Controladores.odt`
+  - `5. Middleware.odt`
+  - `8. Documentación.odt`
+- `entrega/`: documentos finales del proyecto.
+  - `3-4 Modelos y Controladores - API Biblioteca.odt` y `.pdf`
+  - `5. Middleware - API Biblioteca.odt` y `.pdf`
+  - `6.1. Seguridad básica - API Biblioteca.odt` y `.pdf`
+  - `6.2. Seguridad autenticación - API Biblioteca.pdf`
+  - `7. Testing - API Biblioteca.pdf`
+  - `8. Documentación - API Biblioteca.pdf`
+  - `Preguntas de revision de codigo - API Biblioteca.pdf`
+- `seguridad/`: parte de XSS y 6.1.
+  - `3. XSS - Juan Manuel.pdf`
+  - `6.1/capturas/` (capturas del documento de seguridad básica)
+- `refactor/`: punto 0.1.
+  - `refactor-0.1.md`
+  - `antes/server.js`
+  - `capturas/` (capturas antes/después)
+- `capturas/`: capturas de la API (libros y socios).
+- `planificacion/`: versiones previas del plan.

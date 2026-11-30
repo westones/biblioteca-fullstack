@@ -1,0 +1,1142 @@
+{
+	"info": {
+		"name": "API MVC Biblioteca",
+		"description": "Pruebas de la API de libros, socios y préstamos. Ejecútala en orden (Collection Runner o una a una): las peticiones CREATE guardan los ids en variables de colección y el resto los reutilizan.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:3000"
+		},
+		{
+			"key": "libroId",
+			"value": ""
+		},
+		{
+			"key": "socioId",
+			"value": ""
+		},
+		{
+			"key": "cascadaLibroId",
+			"value": ""
+		},
+		{
+			"key": "cascadaSocioId",
+			"value": ""
+		},
+		{
+			"key": "authEmail",
+			"value": ""
+		},
+		{
+			"key": "authToken",
+			"value": ""
+		}
+	],
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "REGISTER usuario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 201', () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set('authEmail', pm.response.json().user.email);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/register",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"register"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"alumno{{$timestamp}}\",\n  \"email\": \"alumno{{$timestamp}}@test.local\",\n  \"password\": \"Password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "LOGIN usuario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('Devuelve token', () => pm.expect(pm.response.json().token).to.be.a('string'));",
+									"pm.collectionVariables.set('authToken', pm.response.json().token);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/login",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"{{authEmail}}\",\n  \"password\": \"Password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "PROFILE usuario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('Devuelve el usuario', () => pm.expect(pm.response.json().user.email).to.be.a('string'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/profile",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"profile"
+							]
+						}
+					}
+				},
+				{
+					"name": "LOGOUT usuario",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/auth/logout",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"logout"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Libros",
+			"item": [
+				{
+					"name": "CREATE libro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 201', () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set('libroId', pm.response.json().libro._id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "titulo",
+									"value": "Don Quijote de la Mancha",
+									"type": "text"
+								},
+								{
+									"key": "autor",
+									"value": "Miguel de Cervantes",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "READ all libros",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('data es un array', () => pm.expect(pm.response.json().data).to.be.an('array'));",
+									"pm.test('meta.total es un número', () => pm.expect(pm.response.json().meta.total).to.be.a('number'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "READ libros paginado + filtro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('data es un array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/libros?page=1&limit=5&genero=novela",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "5"
+								},
+								{
+									"key": "genero",
+									"value": "novela"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "READ página 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('data es un array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/libros?page=2&limit=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "2"
+								},
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "READ libro by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/libros/{{libroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros",
+								"{{libroId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "UPDATE libro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "id",
+									"value": "{{libroId}}",
+									"type": "text"
+								},
+								{
+									"key": "titulo",
+									"value": "Don Quijote de la Mancha (edición revisada)",
+									"type": "text"
+								},
+								{
+									"key": "autor",
+									"value": "Miguel de Cervantes",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "UPDATE libro con $set (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 400', () => pm.response.to.have.status(400));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"{{libroId}}\",\n  \"$set\": {\n    \"titulo\": \"XSS\"\n  }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						}
+					}
+				},
+				{
+					"name": "DELETE libro",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 204', () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros/{{libroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros",
+								"{{libroId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "DELETE libro (ya borrado, 404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 404', () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros/{{libroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros",
+								"{{libroId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "CREATE libro sin campos (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 400', () => pm.response.to.have.status(400));",
+									"pm.test('errors es un array', () => pm.expect(pm.response.json().errors).to.be.an('array'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							]
+						}
+					}
+				},
+				{
+					"name": "DELETE libro sin token (401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 401', () => pm.response.to.have.status(401));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/libros/000000000000000000000000",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros",
+								"000000000000000000000000"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Socios",
+			"item": [
+				{
+					"name": "CREATE socio",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 201', () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set('socioId', pm.response.json().socio._id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/socios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "nombre",
+									"value": "Ana Pérez",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "ana@correo.com",
+									"type": "text"
+								},
+								{
+									"key": "telefono",
+									"value": "600123456",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "READ all socios",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('data es un array', () => pm.expect(pm.response.json().data).to.be.an('array'));",
+									"pm.test('meta.total es un número', () => pm.expect(pm.response.json().meta.total).to.be.a('number'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/socios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios"
+							]
+						}
+					}
+				},
+				{
+					"name": "READ socio by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/socios/{{socioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios",
+								"{{socioId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "UPDATE socio",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/socios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "id",
+									"value": "{{socioId}}",
+									"type": "text"
+								},
+								{
+									"key": "nombre",
+									"value": "Ana Pérez García",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "ana@correo.com",
+									"type": "text"
+								},
+								{
+									"key": "telefono",
+									"value": "600654321",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "DELETE socio",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 204', () => pm.response.to.have.status(204));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/socios/{{socioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios",
+								"{{socioId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "DELETE socio (ya borrado, 404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 404', () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/socios/{{socioId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios",
+								"{{socioId}}"
+							]
+						}
+					}
+				},
+				{
+					"name": "CREATE socio sin campos (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 400', () => pm.response.to.have.status(400));",
+									"pm.test('errors es un array', () => pm.expect(pm.response.json().errors).to.be.an('array'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/socios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Préstamos y cascada",
+			"item": [
+				{
+					"name": "CREATE libro (cascada)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 201', () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set('cascadaLibroId', pm.response.json().libro._id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "titulo",
+									"value": "Cien años de soledad",
+									"type": "text"
+								},
+								{
+									"key": "autor",
+									"value": "Gabriel García Márquez",
+									"type": "text"
+								},
+								{
+									"key": "genero",
+									"value": "novela",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "CREATE socio (cascada)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 201', () => pm.response.to.have.status(201));",
+									"pm.collectionVariables.set('cascadaSocioId', pm.response.json().socio._id);"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/socios",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"socios"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "nombre",
+									"value": "Carlos Ruiz",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "carlos.cascada@correo.com",
+									"type": "text"
+								},
+								{
+									"key": "telefono",
+									"value": "600987654",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "CREATE préstamo",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 201', () => pm.response.to.have.status(201));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/prestamos",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"prestamos"
+							]
+						},
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "libro",
+									"value": "{{cascadaLibroId}}",
+									"type": "text"
+								},
+								{
+									"key": "socio",
+									"value": "{{cascadaSocioId}}",
+									"type": "text"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "READ préstamos",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('data es un array', () => pm.expect(pm.response.json().data).to.be.an('array'));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/prestamos?limit=5",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"prestamos"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "5"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "DELETE libro cascada",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 200', () => pm.response.to.have.status(200));",
+									"pm.test('prestamosBorrados >= 1', () => pm.expect(pm.response.json().prestamosBorrados).to.be.at.least(1));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{authToken}}"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/libros/{{cascadaLibroId}}/cascada",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros",
+								"{{cascadaLibroId}}",
+								"cascada"
+							]
+						}
+					}
+				},
+				{
+					"name": "READ libro cascada (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Responde 404', () => pm.response.to.have.status(404));"
+								]
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/libros/{{cascadaLibroId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"libros",
+								"{{cascadaLibroId}}"
+							]
+						}
+					}
+				}
+			]
+		}
+	]
+}
