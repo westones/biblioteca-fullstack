@@ -1,0 +1,8 @@
+/* Ajustes de la página de documentación (/docs) */
+.swagger-ui .topbar {
+  display: none;
+}
+
+.swagger-ui .info .title {
+  color: #1b3a5c;
+}
