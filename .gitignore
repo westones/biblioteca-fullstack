@@ -16,3 +16,7 @@ dist/
 # Herramientas locales del editor
 .vscode/
 .atl/
+
+# Documentación y notas internas del servidor
+server/docs/
+server/odd/

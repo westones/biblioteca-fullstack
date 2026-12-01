@@ -109,14 +109,6 @@ api-mvc-biblioteca/
 ├── .gitignore                  # ignora node_modules, .env, logs/ y *.log
 ├── package.json
 ├── README.md
-├── docs/
-│   ├── README.md               # índice de la documentación
-│   ├── guias/                  # enunciados originales (PDF y ODT)
-│   ├── entrega/                # documentos finales (ODT y PDF)
-│   ├── refactor/               # punto 0.1: explicación, "antes" y capturas
-│   ├── capturas/               # capturas de la API (libros y socios)
-│   ├── seguridad/              # documentos de XSS y de 6.1 Seguridad básica
-│   └── planificacion/          # versiones previas del plan
 ├── frontend/
 │   ├── demo.html               # página de prueba de CORS (Live Server)
 │   └── xss-demo.html           # demo de XSS (innerHTML vs textContent)
@@ -404,9 +396,8 @@ CORS_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
   de Mongo y `buildFilters` solo acepta campos permitidos.
 - **Operadores de actualización**: `src/middlewares/rejectOperators.js` rechaza `$set`,
   `$unset` y similares en el body con `400`. Así un `PUT` no puede saltarse el escape.
-- **XSS**: documento en `docs/seguridad/3. XSS - Juan Manuel.pdf` y demo en
-  `frontend/xss-demo.html`. La API devuelve JSON y escapa los campos de texto validados; el
-  frontend debe usar `textContent` en lugar de `innerHTML`.
+- **XSS**: demo en `frontend/xss-demo.html`. La API devuelve JSON y escapa los campos de texto
+  validados; el frontend debe usar `textContent` en lugar de `innerHTML`.
 
 ### Probar la autenticación con curl
 
