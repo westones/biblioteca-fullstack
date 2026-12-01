@@ -6,9 +6,7 @@ import { Casilla } from './Casilla'
 import { Fila } from './Fila'
 import { Formulario } from './Formulario'
 import { TIPOS_SOCIO, type DatosSocio, type Socio, type TipoSocio } from '../types/api'
-
-// Misma comprobación simple que hace el backend con el correo
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+import { esEmailValido } from '../utils/validaciones'
 
 type Props = {
   inicial?: Socio
@@ -43,7 +41,7 @@ export function FormularioSocio({ inicial, enviando, error, textoBoton, onGuarda
       return
     }
 
-    if (!EMAIL.test(campos.email.trim())) {
+    if (!esEmailValido(campos.email)) {
       setErrorLocal('El correo no tiene un formato válido')
       return
     }

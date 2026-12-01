@@ -6,3 +6,9 @@ export interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>
   logout: () => Promise<void>
 }
+
+export interface DatosRegistro {
+  username: string
+  email: string
+  password: string
+}

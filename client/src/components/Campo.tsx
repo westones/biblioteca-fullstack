@@ -42,10 +42,12 @@ type Props = {
   etiqueta: string
   valor: string
   onChange: (valor: string) => void
-  type?: 'text' | 'number' | 'date' | 'email' | 'tel'
+  type?: 'text' | 'number' | 'date' | 'email' | 'tel' | 'password'
   placeholder?: string
   opciones?: string[]
   disabled?: boolean
+  autoComplete?: string
+  requerido?: boolean
 }
 
 // Si recibe opciones se pinta un select; si no, un input normal.
@@ -57,6 +59,8 @@ export function Campo({
   placeholder,
   opciones,
   disabled,
+  autoComplete,
+  requerido,
 }: Props) {
   return (
     <Etiqueta>
@@ -66,6 +70,7 @@ export function Campo({
           value={valor}
           onChange={(event) => onChange(event.target.value)}
           disabled={disabled}
+          required={requerido}
         >
           <option value="">Sin especificar</option>
           {opciones.map((opcion) => (
@@ -81,6 +86,8 @@ export function Campo({
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           disabled={disabled}
+          autoComplete={autoComplete}
+          required={requerido}
         />
       )}
     </Etiqueta>

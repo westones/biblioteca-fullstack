@@ -2,10 +2,10 @@ import styled from '@emotion/styled'
 import { Link } from 'react-router-dom'
 
 const Pagina = styled.main`
-  min-height: 100vh;
+  min-height: 60vh;
   display: grid;
   place-items: center;
-  padding: ${({ theme }) => theme.space.lg};
+  padding: ${({ theme }) => theme.space.xxl} ${({ theme }) => theme.space.lg};
   text-align: center;
 `
 

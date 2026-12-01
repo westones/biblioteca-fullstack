@@ -2,12 +2,16 @@ export interface AppTheme {
   colors: {
     bg: string
     surface: string
+    surfaceAlt: string
     text: string
     muted: string
     border: string
     primary: string
     primaryDark: string
+    primarySoft: string
     danger: string
+    dangerSoft: string
+    overlay: string
   }
   space: {
     xs: string
@@ -22,15 +26,22 @@ export interface AppTheme {
     md: string
     lg: string
   }
+  shadow: {
+    sm: string
+    md: string
+    lg: string
+  }
   font: {
     body: string
     heading: string
     sizes: {
+      xs: string
       sm: string
       md: string
       lg: string
       xl: string
       xxl: string
+      xxxl: string
     }
   }
 }
@@ -39,12 +50,16 @@ export const theme: AppTheme = {
   colors: {
     bg: '#f6f3ec',
     surface: '#ffffff',
+    surfaceAlt: '#efeae0',
     text: '#1d1b18',
     muted: '#6f6862',
     border: '#e3ddd2',
     primary: '#2a6857',
     primaryDark: '#1f4f42',
+    primarySoft: '#e4efe9',
     danger: '#b23a2f',
+    dangerSoft: '#f7e6e3',
+    overlay: 'rgba(29, 27, 24, 0.5)',
   },
   space: {
     xs: '4px',
@@ -59,15 +74,22 @@ export const theme: AppTheme = {
     md: '12px',
     lg: '20px',
   },
+  shadow: {
+    sm: '0 1px 2px rgba(29, 27, 24, 0.06)',
+    md: '0 10px 30px rgba(29, 27, 24, 0.08)',
+    lg: '0 24px 48px rgba(29, 27, 24, 0.16)',
+  },
   font: {
     body: "system-ui, -apple-system, 'Segoe UI', sans-serif",
     heading: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
     sizes: {
+      xs: '12px',
       sm: '14px',
       md: '16px',
       lg: '20px',
       xl: '28px',
       xxl: '40px',
+      xxxl: '56px',
     },
   },
 }

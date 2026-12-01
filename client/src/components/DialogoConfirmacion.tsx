@@ -9,7 +9,7 @@ const Fondo = styled.div`
   align-items: center;
   justify-content: center;
   padding: ${({ theme }) => theme.space.md};
-  background: rgba(29, 27, 24, 0.45);
+  background: ${({ theme }) => theme.colors.overlay};
 `
 
 const Caja = styled.div`
@@ -18,7 +18,7 @@ const Caja = styled.div`
   padding: ${({ theme }) => theme.space.lg};
   border-radius: ${({ theme }) => theme.radius.md};
   background: ${({ theme }) => theme.colors.surface};
-  box-shadow: 0 24px 48px rgba(29, 27, 24, 0.24);
+  box-shadow: ${({ theme }) => theme.shadow.lg};
 `
 
 const Titulo = styled.h2`

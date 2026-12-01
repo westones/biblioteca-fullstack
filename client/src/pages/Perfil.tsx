@@ -1,7 +1,9 @@
 import styled from '@emotion/styled'
 import { Avatar } from '../components/Avatar'
+import { RolUsuario } from '../components/RolUsuario'
 import { TituloPagina } from '../components/TituloPagina'
 import { useAuth } from '../hooks/useAuth'
+import { nombreRol } from '../utils/roles'
 
 const Tarjeta = styled.article`
   max-width: 640px;
@@ -40,16 +42,6 @@ const Correo = styled.p`
   overflow-wrap: anywhere;
 `
 
-const Rol = styled.span`
-  align-self: flex-start;
-  margin-top: ${({ theme }) => theme.space.xs};
-  padding: 2px ${({ theme }) => theme.space.sm};
-  border: 1px solid ${({ theme }) => theme.colors.primary};
-  border-radius: ${({ theme }) => theme.radius.sm};
-  color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
-`
-
 const Datos = styled.dl`
   display: grid;
   grid-template-columns: 140px 1fr;
@@ -72,11 +64,6 @@ const Texto = styled.p`
   color: ${({ theme }) => theme.colors.muted};
   line-height: 1.6;
 `
-
-const roles = {
-  admin: 'Administrador',
-  user: 'Usuario',
-} as const
 
 const formatearFecha = (iso: string) =>
   new Date(iso).toLocaleDateString('es-ES', {
@@ -106,7 +93,7 @@ export function Perfil() {
           <Identidad>
             <Nombre>{user.username}</Nombre>
             <Correo>{user.email}</Correo>
-            <Rol>{roles[user.role]}</Rol>
+            <RolUsuario rol={user.role} />
           </Identidad>
         </Cabecera>
         <Datos>
@@ -115,7 +102,7 @@ export function Perfil() {
           <Termino>Correo</Termino>
           <Valor>{user.email}</Valor>
           <Termino>Rol</Termino>
-          <Valor>{roles[user.role]}</Valor>
+          <Valor>{nombreRol(user.role)}</Valor>
           <Termino>Estado</Termino>
           <Valor>{user.activo ? 'Activa' : 'Inactiva'}</Valor>
           <Termino>Alta</Termino>

@@ -7,6 +7,10 @@ const Contenedor = styled.div`
   display: flex;
   min-height: 100vh;
   background: ${({ theme }) => theme.colors.bg};
+
+  @media (max-width: 760px) {
+    flex-direction: column;
+  }
 `
 
 const Columna = styled.div`
@@ -19,6 +23,10 @@ const Columna = styled.div`
 const Contenido = styled.main`
   flex: 1;
   padding: ${({ theme }) => theme.space.xl};
+
+  @media (max-width: 760px) {
+    padding: ${({ theme }) => theme.space.md};
+  }
 `
 
 export function LayoutPrivado() {
