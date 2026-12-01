@@ -43,13 +43,26 @@ npm run dev:server
 npm run dev:client
 ```
 
-## Usuario de prueba
+## Usuarios de prueba
 
 El seed de la base de datos no crea usuarios. Se puede registrar uno con
-`POST /api/auth/register` o usar el que ya existe en Atlas:
+`POST /api/auth/register` o usar los que ya existen en Atlas:
 
-- Correo: `alumno@biblioteca.local`
-- Contraseña: `Biblioteca2026`
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Lector | `alumno@biblioteca.local` | `Biblioteca2026` |
+| Administrador | `profesor@biblioteca.test` | `Biblioteca123` |
+
+La portada, el catálogo y el panel están disponibles para cualquier usuario con sesión. La
+sección de socios es solo para administración. Si la cuenta de administración no existe en otra
+base, se crea o promueve desde `server/` con:
+
+```bash
+ADMIN_USERNAME=profesor \
+ADMIN_EMAIL=profesor@biblioteca.test \
+ADMIN_PASSWORD=Biblioteca123 \
+npm run crear-admin
+```
 
 ## Tests
 

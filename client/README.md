@@ -1,7 +1,7 @@
-# Proyecto final
+# Biblioteca — frontend
 
-Frontend de la biblioteca, hecho con React y TypeScript. Va a consumir la API REST del curso
-(Node + Express) para gestionar libros y socios.
+Cliente web de la biblioteca, hecho con React, TypeScript, React Router y Emotion. Consume la API
+REST del repositorio (`server/`) para autenticación, libros y socios.
 
 ## Cómo ejecutarlo
 
@@ -10,32 +10,62 @@ npm install
 npm run dev
 ```
 
-La app queda en `http://localhost:5173`.
+La app queda en `http://localhost:5173`. El backend tiene que estar en `http://localhost:3000`.
 
-## Estado
+## Páginas
 
-Proyecto base con Vite, React y TypeScript, tema de Emotion, router con páginas de inicio, libros,
-socios, perfil y 404, layout privado con navbar y sidebar, login real contra la API con la sesión
-en la cookie httpOnly, rutas privadas con redirección al login y cierre de sesión desde la navbar.
+### Abiertas
 
-El perfil muestra los datos que devuelve `/api/auth/profile`, con avatar de iniciales. La navbar
-lleva logo, avatar y salida; el sidebar agrupa el menú y marca la sección activa. Libros y socios
-se piden a la API con el hook `useGet`: cada listado muestra el contador sobre el total, los
-estados de carga y error, y un mensaje cuando no hay datos. Los dos recursos ya tienen su alta
-(`/libros/nuevo` y `/socios/nuevo`) con formularios que comparten los mismos campos; en libros
-también está la edición. Las acciones de cada fila son las mismas en los dos listados y eliminar
-pregunta antes en un diálogo propio. El listado de libros se filtra por título mientras se escribe:
-la petición sale 400 ms después de la última tecla y la anterior se cancela. Falta la búsqueda de
-socios.
+- `/`: portada con presentación, resumen del catálogo y accesos a login, registro y catálogo.
+- `/catalogo`: catálogo público con portadas, búsqueda por título con debounce y paginación.
+- `/login`: inicio de sesión.
+- `/registro`: alta de una cuenta nueva; después de crearla inicia sesión sola.
+
+### Privadas
+
+- `/panel`: resumen de la biblioteca, accesos rápidos y últimos libros.
+- `/libros`, `/libros/nuevo`, `/libros/:id/editar`: CRUD de libros.
+- `/socios`, `/socios/nuevo`, `/socios/:id/editar`: CRUD de socios (**solo administración**).
+- `/perfil`: datos del usuario autenticado.
+
+El menú lateral muestra Socios únicamente cuando el usuario tiene rol `admin`. La ruta también está
+protegida en el cliente, y el backend responde `401` sin sesión y `403` a un usuario que no sea
+administrador.
+
+## Cuentas de prueba
+
+Con el backend levantado:
+
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Lector | `alumno@biblioteca.local` | `Biblioteca2026` |
+| Administrador | `profesor@biblioteca.test` | `Biblioteca123` |
+
+El lector puede ver la portada, el catálogo, su panel y su perfil. El administrador suma la gestión
+de socios. Si la cuenta de administración no existe, se puede crear o promover desde `server/` con:
+
+```bash
+ADMIN_USERNAME=profesor \
+ADMIN_EMAIL=profesor@biblioteca.test \
+ADMIN_PASSWORD=Biblioteca123 \
+npm run crear-admin
+```
+
+## Portadas
+
+Las portadas se piden a la API pública de [Open Library](https://openlibrary.org/dev/docs/api/covers):
+primero por ISBN y, si el libro no tiene una portada válida, por título. Si la API no encuentra
+nada, el componente dibuja una portada de respaldo con el título y el autor. Los libros del seed
+tienen ISBN ficticios, así que la mayoría usa la búsqueda por título.
 
 ## API
 
 El cliente HTTP apunta por defecto a `http://localhost:3000`. Para usar otra URL, definí
 `VITE_API_URL` en un archivo `.env` en la raíz del proyecto.
 
-## Usuario de prueba
+## Comprobaciones
 
-Con el backend levantado:
-
-- Correo: `alumno@biblioteca.local`
-- Contraseña: `Biblioteca2026`
+```bash
+npm run build
+npm run lint
+```

@@ -197,8 +197,9 @@ La respuesta hace el camino de vuelta. Si algo falla, el error llega a `errorHan
 
 Todos los bodies se aceptan como `x-www-form-urlencoded` (formato de Postman) o `application/json`.
 
-> Los `GET` son públicos. Los `POST`, `PUT` y `DELETE` requieren autenticación:
-> cabecera `Authorization: Bearer <token>` o la cookie `token` que devuelve el login.
+> Los `GET` de libros y préstamos son públicos. Los `GET` de socios, y todos los `POST`,
+> `PUT` y `DELETE`, requieren autenticación: cabecera `Authorization: Bearer <token>` o la
+> cookie `token` que devuelve el login. Los socios además requieren rol `admin`.
 > Se exceptúan `POST /api/auth/register` y `POST /api/auth/login`.
 
 ### Autenticación
@@ -223,11 +224,11 @@ La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula 
 | DELETE | `/libros/:id` | — | 204 (sin cuerpo) · 404 `{ msg }` |
 | DELETE | `/libros/:id/cascada` | — | 200 `{ msg, prestamosBorrados }` · 404 `{ msg }` |
 
-### Socios
+### Socios (solo administración)
 
 | Método | URL | Body / Query | Respuesta |
 | --- | --- | --- | --- |
-| GET | `/socios` | query: `page`, `limit`, `sort`, `q`, filtros | 200 `{ meta, links, data }` |
+| GET | `/socios` | query: `page`, `limit`, `sort`, `q`, filtros | 200 `{ meta, links, data }` · 401 · 403 |
 | GET | `/socios/:id` | — | 200 socio · 404 `{ msg }` · 400 `{ msg, errors }` |
 | POST | `/socios` | `nombre`*, `email`*, `apellidos`, `telefono`, `fechaNacimiento`, `tipo`, `activo` | 201 `{ msg, socio }` · 400 |
 | PUT | `/socios` | `id`*, `nombre`, `email`, `apellidos`, `telefono`, `fechaNacimiento`, `tipo`, `activo` | 200 `{ msg, socio }` · 404 · 400 |
@@ -389,6 +390,9 @@ CORS_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
 - **Autenticación**: `POST /api/auth/register` crea el usuario, `POST /api/auth/login`
   devuelve un JWT y lo guarda en una cookie `httpOnly` (`secure` en producción y
   `sameSite: 'strict'`). El token también se acepta como `Authorization: Bearer`.
+- **Roles**: `authorize('admin')` protege todas las rutas de socios. Un usuario `user`
+  recibe `403` aunque el cliente oculte la sección. El script `npm run crear-admin` crea o
+  promueve una cuenta de administración sin cambiar su contraseña.
 - **Contraseñas**: se cifran con `bcryptjs` en un hook `pre('save')` y el campo tiene
   `select: false`; nunca se devuelve en las respuestas.
 - **Sanitización**: `express-validator` usa `trim`, `escape`, `normalizeEmail` y rechaza
@@ -417,6 +421,19 @@ curl -X POST http://localhost:3000/libros \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <token>" \
   -d '{"titulo":"Libro de prueba","autor":"Alumno"}'
+```
+
+### Crear un administrador
+
+Las rutas de socios necesitan un usuario con rol `admin`. El script no toca la contraseña de
+una cuenta existente: solo le cambia el rol.
+
+```bash
+cd server
+ADMIN_USERNAME=profesor \
+ADMIN_EMAIL=profesor@biblioteca.test \
+ADMIN_PASSWORD=Biblioteca123 \
+npm run crear-admin
 ```
 
 ---
