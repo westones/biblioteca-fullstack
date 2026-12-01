@@ -27,6 +27,9 @@ const Cabecera = styled.div`
 `
 
 const Titulo = styled.h2`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   margin: 0;
   font-family: ${({ theme }) => theme.font.heading};
   font-size: ${({ theme }) => theme.font.sizes.xl};
@@ -70,7 +73,10 @@ export function SeccionLibros({
   return (
     <Seccion>
       <Cabecera>
-        <Titulo>{titulo}</Titulo>
+        <Titulo>
+          <Icono nombre="libro" tamano={20} />
+          {titulo}
+        </Titulo>
         {enlace && (
           <Enlace to={enlace}>
             {textoEnlace}

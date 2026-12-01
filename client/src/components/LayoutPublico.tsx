@@ -1,6 +1,7 @@
 import styled from '@emotion/styled'
 import { Outlet } from 'react-router-dom'
 import { Contenedor } from './Contenedor'
+import { Icono } from './Icono'
 import { NavbarPublica } from './NavbarPublica'
 
 const Pagina = styled.div`
@@ -30,6 +31,9 @@ const Interior = styled(Contenedor)`
 `
 
 const Marca = styled.p`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   margin: 0;
   font-family: ${({ theme }) => theme.font.heading};
   font-size: ${({ theme }) => theme.font.sizes.md};
@@ -44,9 +48,13 @@ const Texto = styled.p`
 
 const Enlaces = styled.div`
   display: flex;
-  gap: ${({ theme }) => theme.space.md};
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   color: ${({ theme }) => theme.colors.muted};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
 `
 
 export function LayoutPublico() {
@@ -59,11 +67,15 @@ export function LayoutPublico() {
       <Pie>
         <Interior>
           <div>
-            <Marca>Biblioteca</Marca>
+            <Marca>
+              <Icono nombre="biblioteca" tamano={16} />
+              Biblioteca
+            </Marca>
             <Texto>Un catálogo abierto para leer, aprender y compartir.</Texto>
           </div>
           <Enlaces>
-            <span>Hecho con React y Emotion</span>
+            <Icono nombre="libro" tamano={14} />
+            Catálogo abierto
           </Enlaces>
         </Interior>
       </Pie>

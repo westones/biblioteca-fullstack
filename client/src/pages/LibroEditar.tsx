@@ -41,7 +41,7 @@ export function LibroEditar() {
 
       {libro && (
         <>
-          <Texto>Corregí lo que haga falta y guardá los cambios.</Texto>
+          <Texto>Corrige lo que haga falta y guarda los cambios.</Texto>
           <FormularioLibro
             inicial={libro}
             enviando={enviando}

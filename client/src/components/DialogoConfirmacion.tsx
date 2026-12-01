@@ -1,6 +1,7 @@
 import styled from '@emotion/styled'
 import { useEffect, type ReactNode } from 'react'
 import { Boton } from './Boton'
+import { Icono } from './Icono'
 
 const Fondo = styled.div`
   position: fixed;
@@ -105,6 +106,7 @@ export function DialogoConfirmacion({
             Cancelar
           </Cancelar>
           <Boton type="button" $peligro onClick={onConfirmar} disabled={confirmando}>
+            <Icono nombre="borrar" tamano={16} />
             {confirmando ? 'Eliminando…' : 'Eliminar'}
           </Boton>
         </Acciones>

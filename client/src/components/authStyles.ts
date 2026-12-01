@@ -21,6 +21,12 @@ export const FormularioAuth = styled.form`
   margin-top: ${({ theme }) => theme.space.lg};
 `
 
+export const AyudaAuth = styled.p`
+  margin: ${({ theme }) => `-${theme.space.sm} 0 0`};
+  color: ${({ theme }) => theme.colors.muted};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
+`
+
 export const PieAuth = styled.p`
   margin: ${({ theme }) => `${theme.space.md} 0 0`};
   color: ${({ theme }) => theme.colors.muted};

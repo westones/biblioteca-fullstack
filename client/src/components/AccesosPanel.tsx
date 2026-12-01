@@ -23,13 +23,13 @@ export function AccesosPanel({ esAdmin }: { esAdmin: boolean }) {
           to="/catalogo"
           icono="libro"
           titulo="Explorar catálogo"
-          detalle="Buscá por título y mirá las portadas."
+          detalle="Busca por título y mira las portadas."
         />
         <AccesoRapido
           to="/libros/nuevo"
-          icono="libro"
+          icono="libro-mas"
           titulo="Cargar un libro"
-          detalle="Sumá un título nuevo al catálogo."
+          detalle="Añade un título nuevo al catálogo."
         />
         {esAdmin && (
           <AccesoRapido
@@ -43,7 +43,7 @@ export function AccesosPanel({ esAdmin }: { esAdmin: boolean }) {
           to="/perfil"
           icono="perfil"
           titulo="Mi perfil"
-          detalle="Revisá los datos de tu cuenta."
+          detalle="Revisa los datos de tu cuenta."
         />
       </Grid>
     </section>

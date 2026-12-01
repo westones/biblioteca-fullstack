@@ -10,6 +10,7 @@ import {
 } from '../components/authStyles'
 import { Boton } from '../components/Boton'
 import { Campo } from '../components/Campo'
+import { Icono } from '../components/Icono'
 import { useAuth } from '../hooks/useAuth'
 import { esEmailValido } from '../utils/validaciones'
 
@@ -34,7 +35,7 @@ export function Login() {
     }
 
     if (!password) {
-      setError('Ingresá tu contraseña')
+      setError('Introduce tu contraseña')
       return
     }
 
@@ -59,7 +60,7 @@ export function Login() {
   return (
     <AuthLayout>
       <TituloAuth>Iniciar sesión</TituloAuth>
-      <SubtituloAuth>Entrá con el correo y la contraseña de tu cuenta.</SubtituloAuth>
+      <SubtituloAuth>Entra con el correo y la contraseña de tu cuenta.</SubtituloAuth>
 
       <FormularioAuth onSubmit={handleSubmit}>
         <Campo
@@ -71,6 +72,7 @@ export function Login() {
           placeholder="tu@correo.com"
           disabled={enviando}
           requerido
+          icono="correo"
         />
         <Campo
           etiqueta="Contraseña"
@@ -81,15 +83,17 @@ export function Login() {
           placeholder="Tu contraseña"
           disabled={enviando}
           requerido
+          icono="candado"
         />
         {error && <Aviso role="alert">{error}</Aviso>}
         <Boton type="submit" disabled={enviando}>
+          <Icono nombre="entrar" tamano={18} />
           {enviando ? 'Entrando…' : 'Entrar'}
         </Boton>
       </FormularioAuth>
 
       <PieAuth>
-        ¿No tenés cuenta? <Link to="/registro">Creá una</Link>
+        ¿No tienes cuenta? <Link to="/registro">Crea una</Link>
       </PieAuth>
       <PieAuth>
         <Link to="/catalogo">Explorar el catálogo sin cuenta</Link>

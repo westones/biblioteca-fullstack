@@ -1,14 +1,19 @@
 import styled from '@emotion/styled'
 import type { Usuario } from '../types/api'
 import { EnlaceBoton } from './EnlaceBoton'
+import { Icono } from './Icono'
 import { RolUsuario } from './RolUsuario'
 
 const Etiqueta = styled.p`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   margin: 0 0 ${({ theme }) => theme.space.sm};
   color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 `
 
@@ -52,7 +57,10 @@ type Props = {
 export function CabeceraPanel({ username, rol }: Props) {
   return (
     <>
-      <Etiqueta>Panel de inicio</Etiqueta>
+      <Etiqueta>
+        <Icono nombre="panel" tamano={16} />
+        Panel de inicio
+      </Etiqueta>
       <Cabecera>
         <div>
           <Identidad>
@@ -60,11 +68,14 @@ export function CabeceraPanel({ username, rol }: Props) {
             <RolUsuario rol={rol} />
           </Identidad>
           <Texto>
-            Este es el resumen de la biblioteca. Desde acá podés explorar el catálogo y gestionar
-            la información.
+            Este es el resumen de la biblioteca. Desde aquí puedes explorar el catálogo y
+            gestionar la información.
           </Texto>
         </div>
-        <EnlaceBoton to="/catalogo">Explorar catálogo</EnlaceBoton>
+        <EnlaceBoton to="/catalogo">
+          <Icono nombre="libro" tamano={18} />
+          Explorar catálogo
+        </EnlaceBoton>
       </Cabecera>
     </>
   )

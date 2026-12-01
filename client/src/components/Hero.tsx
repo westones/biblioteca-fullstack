@@ -1,18 +1,20 @@
 import styled from '@emotion/styled'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
+import type { Libro } from '../types/api'
 import { EnlaceBoton, EnlaceSecundario } from './EnlaceBoton'
-import { Estanteria } from './Estanteria'
+import { Icono } from './Icono'
+import { LibroDestacado } from './LibroDestacado'
 
 const Seccion = styled.section`
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1.05fr 0.95fr;
   align-items: center;
   gap: ${({ theme }) => theme.space.xxl};
   padding-top: ${({ theme }) => theme.space.xxl};
   padding-bottom: ${({ theme }) => theme.space.xxl};
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     grid-template-columns: 1fr;
     gap: ${({ theme }) => theme.space.xl};
     padding-top: ${({ theme }) => theme.space.xl};
@@ -24,11 +26,15 @@ const Texto = styled.div`
 `
 
 const Etiqueta = styled.p`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   margin: 0 0 ${({ theme }) => theme.space.sm};
   color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 `
 
@@ -72,33 +78,51 @@ const Nota = styled.p`
   }
 `
 
-export function Hero() {
+type Props = {
+  destacado?: Libro
+  cargando: boolean
+}
+
+export function Hero({ destacado, cargando }: Props) {
   const { user } = useAuth()
 
   return (
     <Seccion>
       <Texto>
-        <Etiqueta>Biblioteca abierta</Etiqueta>
-        <Titulo>Tu próxima lectura empieza acá.</Titulo>
+        <Etiqueta>
+          <Icono nombre="biblioteca" tamano={16} />
+          Biblioteca abierta
+        </Etiqueta>
+        <Titulo>Un catálogo abierto para leer sin prisa.</Titulo>
         <Descripcion>
-          Explorá el catálogo completo, descubrí nuevos títulos y gestioná la biblioteca desde un
-          solo lugar.
+          Explora la colección, descubre nuevos títulos y gestiona la biblioteca desde un solo
+          lugar.
         </Descripcion>
         <Acciones>
-          <EnlaceBoton to="/catalogo">Explorar catálogo</EnlaceBoton>
+          <EnlaceBoton to="/catalogo">
+            <Icono nombre="libro" tamano={18} />
+            Explorar catálogo
+          </EnlaceBoton>
           {user ? (
-            <EnlaceSecundario to="/panel">Ir a mi panel</EnlaceSecundario>
+            <EnlaceSecundario to="/panel">
+              <Icono nombre="flecha" tamano={18} />
+              Ir a mi panel
+            </EnlaceSecundario>
           ) : (
-            <EnlaceSecundario to="/registro">Crear cuenta</EnlaceSecundario>
+            <EnlaceSecundario to="/registro">
+              <Icono nombre="registro" tamano={18} />
+              Crear cuenta
+            </EnlaceSecundario>
           )}
         </Acciones>
         {!user && (
           <Nota>
-            ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+            ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
           </Nota>
         )}
       </Texto>
-      <Estanteria />
+
+      <LibroDestacado libro={destacado} cargando={cargando} />
     </Seccion>
   )
 }

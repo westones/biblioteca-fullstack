@@ -1,6 +1,10 @@
 import styled from '@emotion/styled'
 
 export const Boton = styled.button<{ $peligro?: boolean; $secundario?: boolean }>`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.space.sm};
   border: 1px solid
     ${({ theme, $secundario }) => ($secundario ? theme.colors.border : 'transparent')};
   border-radius: ${({ theme }) => theme.radius.md};

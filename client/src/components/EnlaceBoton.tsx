@@ -4,7 +4,9 @@ import { Link } from 'react-router-dom'
 import type { AppTheme } from '../styles/theme'
 
 const base = ({ theme }: { theme: AppTheme }) => css`
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: ${theme.space.sm};
   border: 1px solid transparent;
   border-radius: ${theme.radius.md};
   padding: ${theme.space.sm} ${theme.space.lg};

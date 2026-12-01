@@ -1,4 +1,5 @@
 import styled from '@emotion/styled'
+import { Icono, type NombreIcono } from './Icono'
 
 const Etiqueta = styled.label`
   display: flex;
@@ -8,8 +9,26 @@ const Etiqueta = styled.label`
   font-size: ${({ theme }) => theme.font.sizes.sm};
 `
 
-const Entrada = styled.input`
+const Caja = styled.div`
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+`
+
+const IconoCampo = styled.span`
+  position: absolute;
+  left: ${({ theme }) => theme.space.md};
+  display: flex;
+  color: ${({ theme }) => theme.colors.muted};
+  pointer-events: none;
+`
+
+const Entrada = styled.input<{ $conIcono?: boolean }>`
+  width: 100%;
   padding: ${({ theme }) => `${theme.space.sm} ${theme.space.md}`};
+  padding-left: ${({ theme, $conIcono }) =>
+    $conIcono ? `calc(${theme.space.md} + 28px)` : theme.space.md};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radius.md};
   background: ${({ theme }) => theme.colors.surface};
@@ -24,6 +43,7 @@ const Entrada = styled.input`
 `
 
 const Select = styled.select`
+  width: 100%;
   padding: ${({ theme }) => `${theme.space.sm} ${theme.space.md}`};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radius.md};
@@ -48,9 +68,10 @@ type Props = {
   disabled?: boolean
   autoComplete?: string
   requerido?: boolean
+  icono?: NombreIcono
 }
 
-// Si recibe opciones se pinta un select; si no, un input normal.
+// Si recibe opciones se pinta un select; si no, un input, con icono opcional.
 export function Campo({
   etiqueta,
   valor,
@@ -61,6 +82,7 @@ export function Campo({
   disabled,
   autoComplete,
   requerido,
+  icono,
 }: Props) {
   return (
     <Etiqueta>
@@ -80,15 +102,23 @@ export function Campo({
           ))}
         </Select>
       ) : (
-        <Entrada
-          type={type}
-          value={valor}
-          onChange={(event) => onChange(event.target.value)}
-          placeholder={placeholder}
-          disabled={disabled}
-          autoComplete={autoComplete}
-          required={requerido}
-        />
+        <Caja>
+          {icono && (
+            <IconoCampo>
+              <Icono nombre={icono} tamano={18} />
+            </IconoCampo>
+          )}
+          <Entrada
+            $conIcono={Boolean(icono)}
+            type={type}
+            value={valor}
+            onChange={(event) => onChange(event.target.value)}
+            placeholder={placeholder}
+            disabled={disabled}
+            autoComplete={autoComplete}
+            required={requerido}
+          />
+        </Caja>
       )}
     </Etiqueta>
   )

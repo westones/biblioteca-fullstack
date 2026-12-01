@@ -29,7 +29,7 @@ export function LibroNuevo() {
   return (
     <section>
       <TituloPagina>Nuevo libro</TituloPagina>
-      <Texto>Completá los datos. Solo el título y el autor son obligatorios.</Texto>
+      <Texto>Completa los datos. Solo el título y el autor son obligatorios.</Texto>
       <FormularioLibro
         enviando={enviando}
         error={error}

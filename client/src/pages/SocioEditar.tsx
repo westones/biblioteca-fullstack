@@ -41,7 +41,7 @@ export function SocioEditar() {
 
       {socio && (
         <>
-          <Texto>Corregí lo que haga falta y guardá los cambios.</Texto>
+          <Texto>Corrige lo que haga falta y guarda los cambios.</Texto>
           <FormularioSocio
             inicial={socio}
             enviando={enviando}

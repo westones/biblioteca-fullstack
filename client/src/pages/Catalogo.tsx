@@ -11,6 +11,7 @@ import {
 import { Contador } from '../components/CabeceraListado'
 import { Contenedor } from '../components/Contenedor'
 import { GridLibros } from '../components/GridLibros'
+import { Icono } from '../components/Icono'
 import { LibroCard } from '../components/LibroCard'
 import { Paginacion } from '../components/Paginacion'
 import { Texto } from '../components/Texto'
@@ -63,11 +64,14 @@ export function Catalogo() {
     <Pagina>
       <Contenedor>
         <CabeceraCatalogo>
-          <EtiquetaCatalogo>Catálogo</EtiquetaCatalogo>
-          <TituloCatalogo>Encontrá tu próxima lectura</TituloCatalogo>
+          <EtiquetaCatalogo>
+            <Icono nombre="biblioteca" tamano={16} />
+            Catálogo
+          </EtiquetaCatalogo>
+          <TituloCatalogo>Encuentra tu próxima lectura</TituloCatalogo>
           <DescripcionCatalogo>
-            Todos los títulos de la biblioteca, con su disponibilidad actualizada. Buscá por
-            título y recorré el catálogo completo.
+            Todos los títulos de la biblioteca, con su disponibilidad actualizada. Busca por
+            título y recorre el catálogo completo.
           </DescripcionCatalogo>
         </CabeceraCatalogo>
 

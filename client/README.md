@@ -1,7 +1,8 @@
 # Biblioteca — frontend
 
 Cliente web de la biblioteca, hecho con React, TypeScript, React Router y Emotion. Consume la API
-REST del repositorio (`server/`) para autenticación, libros y socios.
+REST del repositorio (`server/`) para autenticación, libros y socios. Los iconos vienen de
+`lucide-react`, la única dependencia extra y solo de presentación.
 
 ## Cómo ejecutarlo
 
@@ -60,7 +61,7 @@ tienen ISBN ficticios, así que la mayoría usa la búsqueda por título.
 
 ## API
 
-El cliente HTTP apunta por defecto a `http://localhost:3000`. Para usar otra URL, definí
+El cliente HTTP apunta por defecto a `http://localhost:3000`. Para usar otra URL, se define
 `VITE_API_URL` en un archivo `.env` en la raíz del proyecto.
 
 ## Comprobaciones

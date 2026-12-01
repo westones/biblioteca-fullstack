@@ -29,7 +29,7 @@ export function SocioNuevo() {
   return (
     <section>
       <TituloPagina>Nuevo socio</TituloPagina>
-      <Texto>Completá los datos. El nombre y el correo son obligatorios.</Texto>
+      <Texto>Completa los datos. El nombre y el correo son obligatorios.</Texto>
       <FormularioSocio
         enviando={enviando}
         error={error}

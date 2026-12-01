@@ -10,13 +10,12 @@ const Enlace = styled(Link)`
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radius.md};
   background: ${({ theme }) => theme.colors.surface};
-  box-shadow: ${({ theme }) => theme.shadow.sm};
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 0.15s ease, background 0.15s ease;
 
   &:hover {
     border-color: ${({ theme }) => theme.colors.primary};
-    transform: translateY(-1px);
+    background: ${({ theme }) => theme.colors.primarySoft};
   }
 `
 

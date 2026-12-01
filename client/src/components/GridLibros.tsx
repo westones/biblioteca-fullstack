@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 const Grid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: ${({ theme }) => theme.space.lg};
 
   @media (max-width: 520px) {

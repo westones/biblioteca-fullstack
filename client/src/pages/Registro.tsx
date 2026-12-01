@@ -1,9 +1,9 @@
-import styled from '@emotion/styled'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { Aviso } from '../components/Aviso'
 import { AuthLayout } from '../components/AuthLayout'
 import {
+  AyudaAuth,
   FormularioAuth,
   PieAuth,
   SubtituloAuth,
@@ -11,15 +11,10 @@ import {
 } from '../components/authStyles'
 import { Boton } from '../components/Boton'
 import { Campo } from '../components/Campo'
+import { Icono } from '../components/Icono'
 import { useAuth } from '../hooks/useAuth'
 import { registrar } from '../services/auth'
 import { esEmailValido, esPasswordValida, esUsernameValido } from '../utils/validaciones'
-
-const Ayuda = styled.p`
-  margin: ${({ theme }) => `-${theme.space.sm} 0 0`};
-  color: ${({ theme }) => theme.colors.muted};
-  font-size: ${({ theme }) => theme.font.sizes.xs};
-`
 
 export function Registro() {
   const { user, login } = useAuth()
@@ -70,7 +65,7 @@ export function Registro() {
     } catch (err) {
       setError(
         cuentaCreada
-          ? 'La cuenta se creó, pero no pudimos iniciar sesión. Probá desde el login.'
+          ? 'La cuenta se creó, pero no pudimos iniciar sesión. Prueba desde el login.'
           : err instanceof Error
             ? err.message
             : 'No se pudo crear la cuenta',
@@ -87,7 +82,7 @@ export function Registro() {
   return (
     <AuthLayout>
       <TituloAuth>Crear cuenta</TituloAuth>
-      <SubtituloAuth>Registrate para entrar a la biblioteca y guardar tu sesión.</SubtituloAuth>
+      <SubtituloAuth>Regístrate para entrar a la biblioteca y guardar tu sesión.</SubtituloAuth>
 
       <FormularioAuth onSubmit={handleSubmit}>
         <Campo
@@ -98,6 +93,7 @@ export function Registro() {
           placeholder="ana_perez"
           disabled={enviando}
           requerido
+          icono="perfil"
         />
         <Campo
           etiqueta="Correo"
@@ -108,6 +104,7 @@ export function Registro() {
           placeholder="tu@correo.com"
           disabled={enviando}
           requerido
+          icono="correo"
         />
         <Campo
           etiqueta="Contraseña"
@@ -118,26 +115,29 @@ export function Registro() {
           placeholder="Tu contraseña"
           disabled={enviando}
           requerido
+          icono="candado"
         />
-        <Ayuda>Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</Ayuda>
+        <AyudaAuth>Mínimo 8 caracteres, con una mayúscula, una minúscula y un número.</AyudaAuth>
         <Campo
           etiqueta="Repetir contraseña"
           valor={repetir}
           onChange={setRepetir}
           type="password"
           autoComplete="new-password"
-          placeholder="Repetí la contraseña"
+          placeholder="Repite la contraseña"
           disabled={enviando}
           requerido
+          icono="candado"
         />
         {error && <Aviso role="alert">{error}</Aviso>}
         <Boton type="submit" disabled={enviando}>
+          <Icono nombre="registro" tamano={18} />
           {enviando ? 'Creando cuenta…' : 'Crear cuenta'}
         </Boton>
       </FormularioAuth>
 
       <PieAuth>
-        ¿Ya tenés cuenta? <Link to="/login">Iniciá sesión</Link>
+        ¿Ya tienes cuenta? <Link to="/login">Inicia sesión</Link>
       </PieAuth>
       <PieAuth>
         <Link to="/catalogo">Explorar el catálogo sin cuenta</Link>

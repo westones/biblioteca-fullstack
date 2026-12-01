@@ -11,5 +11,7 @@ export const Cabecera = styled.div`
 export const Contador = styled.p`
   margin: 0;
   color: ${({ theme }) => theme.colors.muted};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
+  letter-spacing: 0.04em;
 `

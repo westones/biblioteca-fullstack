@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 import { Link } from 'react-router-dom'
+import { Icono } from './Icono'
 
 const Grupo = styled.div`
   display: flex;
@@ -8,6 +9,9 @@ const Grupo = styled.div`
 `
 
 const EnlaceAccion = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   color: ${({ theme }) => theme.colors.primary};
   font-size: ${({ theme }) => theme.font.sizes.sm};
   font-weight: 600;
@@ -19,6 +23,9 @@ const EnlaceAccion = styled(Link)`
 `
 
 const BotonEliminar = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   border: none;
   padding: 0;
   background: none;
@@ -48,8 +55,12 @@ type Props = {
 export function Acciones({ editar, borrando, onEliminar }: Props) {
   return (
     <Grupo>
-      <EnlaceAccion to={editar}>Editar</EnlaceAccion>
+      <EnlaceAccion to={editar}>
+        <Icono nombre="lapiz" tamano={14} />
+        Editar
+      </EnlaceAccion>
       <BotonEliminar type="button" onClick={onEliminar} disabled={borrando}>
+        <Icono nombre="borrar" tamano={14} />
         {borrando ? 'Eliminando…' : 'Eliminar'}
       </BotonEliminar>
     </Grupo>

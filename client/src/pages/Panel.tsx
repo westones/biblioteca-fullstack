@@ -1,8 +1,7 @@
 import styled from '@emotion/styled'
 import { AccesosPanel } from '../components/AccesosPanel'
 import { CabeceraPanel } from '../components/CabeceraPanel'
-import { Estadistica } from '../components/Estadistica'
-import { Estadisticas } from '../components/Estadisticas'
+import { IndiceCatalogo } from '../components/IndiceCatalogo'
 import { SeccionLibros } from '../components/SeccionLibros'
 import { useAuth } from '../hooks/useAuth'
 import { useGet } from '../hooks/useGet'
@@ -28,33 +27,33 @@ export function Panel() {
 
   const total = data?.meta.total
   const totalDisponibles = disponibles?.meta.total
+  const items = [
+    {
+      icono: 'libro' as const,
+      valor: loading || total === undefined ? '…' : String(total),
+      etiqueta: 'Títulos en catálogo',
+    },
+    {
+      icono: 'disponible' as const,
+      valor:
+        cargandoDisponibles || totalDisponibles === undefined
+          ? '…'
+          : String(totalDisponibles),
+      etiqueta: 'Disponibles ahora',
+    },
+    {
+      icono: 'genero' as const,
+      valor: String(GENEROS.length),
+      etiqueta: 'Géneros para explorar',
+    },
+  ]
 
   return (
     <section>
       <CabeceraPanel username={user.username} rol={user.role} />
 
       <Bloque>
-        <Estadisticas>
-          <Estadistica
-            etiqueta="Libros en catálogo"
-            valor={loading || total === undefined ? '…' : String(total)}
-            detalle="Títulos cargados"
-          />
-          <Estadistica
-            etiqueta="Disponibles ahora"
-            valor={
-              cargandoDisponibles || totalDisponibles === undefined
-                ? '…'
-                : String(totalDisponibles)
-            }
-            detalle="Listos para prestar"
-          />
-          <Estadistica
-            etiqueta="Géneros"
-            valor={String(GENEROS.length)}
-            detalle="Para elegir tu próxima lectura"
-          />
-        </Estadisticas>
+        <IndiceCatalogo items={items} />
       </Bloque>
 
       <Bloque>

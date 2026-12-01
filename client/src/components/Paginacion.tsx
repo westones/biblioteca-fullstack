@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 import { Boton } from './Boton'
+import { Icono } from './Icono'
 
 const Barra = styled.nav`
   display: flex;
@@ -11,7 +12,8 @@ const Barra = styled.nav`
 
 const Texto = styled.span`
   color: ${({ theme }) => theme.colors.muted};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
 `
 
 type Props = {
@@ -41,6 +43,7 @@ export function Paginacion({
         disabled={!hayAnterior || cambiando}
         onClick={() => onCambiar(pagina - 1)}
       >
+        <Icono nombre="atras" tamano={16} />
         Anterior
       </Boton>
       <Texto>
@@ -53,6 +56,7 @@ export function Paginacion({
         onClick={() => onCambiar(pagina + 1)}
       >
         Siguiente
+        <Icono nombre="siguiente" tamano={16} />
       </Boton>
     </Barra>
   )

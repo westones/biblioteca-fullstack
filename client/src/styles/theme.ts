@@ -34,6 +34,7 @@ export interface AppTheme {
   font: {
     body: string
     heading: string
+    mono: string
     sizes: {
       xs: string
       sm: string
@@ -70,18 +71,19 @@ export const theme: AppTheme = {
     xxl: '64px',
   },
   radius: {
-    sm: '6px',
-    md: '12px',
-    lg: '20px',
+    sm: '4px',
+    md: '8px',
+    lg: '14px',
   },
   shadow: {
     sm: '0 1px 2px rgba(29, 27, 24, 0.06)',
-    md: '0 10px 30px rgba(29, 27, 24, 0.08)',
-    lg: '0 24px 48px rgba(29, 27, 24, 0.16)',
+    md: '0 8px 24px rgba(29, 27, 24, 0.07)',
+    lg: '0 20px 40px rgba(29, 27, 24, 0.14)',
   },
   font: {
     body: "system-ui, -apple-system, 'Segoe UI', sans-serif",
     heading: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
+    mono: "ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace",
     sizes: {
       xs: '12px',
       sm: '14px',

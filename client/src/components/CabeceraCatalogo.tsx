@@ -1,11 +1,15 @@
 import styled from '@emotion/styled'
 
 export const EtiquetaCatalogo = styled.p`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   margin: 0 0 ${({ theme }) => theme.space.sm};
   color: ${({ theme }) => theme.colors.primary};
-  font-size: ${({ theme }) => theme.font.sizes.sm};
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-family: ${({ theme }) => theme.font.mono};
+  font-size: ${({ theme }) => theme.font.sizes.xs};
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 `
 

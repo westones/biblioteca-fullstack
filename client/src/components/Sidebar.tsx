@@ -106,7 +106,7 @@ export function Sidebar() {
           Catálogo
         </Enlace>
         <Enlace to="/libros">
-          <Icono nombre="libro" />
+          <Icono nombre="libros" />
           Libros
         </Enlace>
       </Grupo>

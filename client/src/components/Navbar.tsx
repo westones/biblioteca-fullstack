@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth'
 import { Avatar } from './Avatar'
+import { Icono } from './Icono'
 import { MarcaBiblioteca } from './MarcaBiblioteca'
 
 const Barra = styled.header`
@@ -49,6 +50,9 @@ const NombreUsuario = styled.span`
 `
 
 const Salir = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   padding: ${({ theme }) => `${theme.space.xs} ${theme.space.md}`};
   border: 1px solid ${({ theme }) => theme.colors.border};
   border-radius: ${({ theme }) => theme.radius.sm};
@@ -84,6 +88,7 @@ export function Navbar() {
           </Usuario>
         )}
         <Salir type="button" onClick={handleLogout}>
+          <Icono nombre="salir" tamano={16} />
           Salir
         </Salir>
       </Acciones>

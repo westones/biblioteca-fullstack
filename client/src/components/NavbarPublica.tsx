@@ -4,6 +4,7 @@ import { useAuth } from '../hooks/useAuth'
 import { Avatar } from './Avatar'
 import { Contenedor } from './Contenedor'
 import { EnlaceBoton } from './EnlaceBoton'
+import { Icono } from './Icono'
 import { MarcaBiblioteca } from './MarcaBiblioteca'
 
 const Barra = styled.header`
@@ -67,6 +68,9 @@ const Usuario = styled(Link)`
 `
 
 const Entrar = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.space.xs};
   color: ${({ theme }) => theme.colors.text};
   font-size: ${({ theme }) => theme.font.sizes.sm};
   font-weight: 600;
@@ -103,8 +107,14 @@ export function NavbarPublica() {
             </>
           ) : (
             <>
-              <Entrar to="/login">Entrar</Entrar>
-              <EnlaceBoton to="/registro">Crear cuenta</EnlaceBoton>
+              <Entrar to="/login">
+                <Icono nombre="entrar" tamano={16} />
+                Entrar
+              </Entrar>
+              <EnlaceBoton to="/registro">
+                <Icono nombre="registro" tamano={16} />
+                Crear cuenta
+              </EnlaceBoton>
             </>
           )}
         </Cuenta>
