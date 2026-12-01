@@ -197,9 +197,9 @@ La respuesta hace el camino de vuelta. Si algo falla, el error llega a `errorHan
 
 Todos los bodies se aceptan como `x-www-form-urlencoded` (formato de Postman) o `application/json`.
 
-> Los `GET` de libros y préstamos son públicos. Los `GET` de socios, y todos los `POST`,
+> Los `GET` de libros son públicos. Los `GET` de socios y préstamos, y todos los `POST`,
 > `PUT` y `DELETE`, requieren autenticación: cabecera `Authorization: Bearer <token>` o la
-> cookie `token` que devuelve el login. Los socios además requieren rol `admin`.
+> cookie `token` que devuelve el login. Socios y préstamos además requieren rol `admin`.
 > Se exceptúan `POST /api/auth/register` y `POST /api/auth/login`.
 
 ### Autenticación
@@ -236,11 +236,11 @@ La contraseña debe tener al menos 8 caracteres, una mayúscula, una minúscula 
 
 > Los socios **no** tienen endpoint de cascada.
 
-### Préstamos
+### Préstamos (solo administración)
 
 | Método | URL | Body / Query | Respuesta |
 | --- | --- | --- | --- |
-| GET | `/prestamos` | query: `page`, `limit`, `sort`, filtros | 200 `{ meta, links, data }`, con `libro` y `socio` populados |
+| GET | `/prestamos` | query: `page`, `limit`, `sort`, filtros | 200 `{ meta, links, data }`, con `libro` y `socio` populados · 401 · 403 |
 | POST | `/prestamos` | `libro`* (ObjectId), `socio`* (ObjectId) | 201 `{ msg, prestamo }` · 400 |
 
 \* Campo obligatorio.
@@ -390,9 +390,10 @@ CORS_ORIGINS=http://127.0.0.1:5500,http://localhost:5500
 - **Autenticación**: `POST /api/auth/register` crea el usuario, `POST /api/auth/login`
   devuelve un JWT y lo guarda en una cookie `httpOnly` (`secure` en producción y
   `sameSite: 'strict'`). El token también se acepta como `Authorization: Bearer`.
-- **Roles**: `authorize('admin')` protege todas las rutas de socios. Un usuario `user`
-  recibe `403` aunque el cliente oculte la sección. El script `npm run crear-admin` crea o
-  promueve una cuenta de administración sin cambiar su contraseña.
+- **Roles**: `authorize('admin')` protege todas las rutas de socios y el listado de préstamos
+  (que expone datos del socio). Un usuario `user` recibe `403` aunque el cliente oculte la
+  sección. El script `npm run crear-admin` crea o promueve una cuenta de administración sin
+  cambiar su contraseña.
 - **Contraseñas**: se cifran con `bcryptjs` en un hook `pre('save')` y el campo tiene
   `select: false`; nunca se devuelve en las respuestas.
 - **Sanitización**: `express-validator` usa `trim`, `escape`, `normalizeEmail` y rechaza

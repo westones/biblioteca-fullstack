@@ -10,13 +10,22 @@ import { Libro } from '../src/models/Libro.js';
 import { Socio } from '../src/models/Socio.js';
 
 let token;
+let tokenLector;
 let libroId;
 let socioId;
 
 before(conectar);
 beforeEach(async () => {
   await limpiar();
-  ({ token } = await crearUsuario({ username: 'pre_uno', email: 'pre@example.com' }));
+  ({ token } = await crearUsuario({
+    username: 'pre_admin',
+    email: 'pre_admin@example.com',
+    role: 'admin',
+  }));
+  ({ token: tokenLector } = await crearUsuario({
+    username: 'pre_lector',
+    email: 'pre_lector@example.com',
+  }));
 
   const libro = await Libro.create({ titulo: 'La sombra del viento', autor: 'Carlos Ruiz Zafón' });
   const socio = await Socio.create({ nombre: 'Elena', email: 'elena@example.com' });
@@ -58,10 +67,24 @@ test('POST /prestamos: faltan campos obligatorios y devuelve 400', async () => {
   assert.ok(campos.includes('socio'));
 });
 
+test('GET /prestamos: sin token devuelve 401', async () => {
+  const res = await request(app).get('/prestamos');
+  assert.equal(res.status, 401);
+});
+
+test('GET /prestamos: un usuario normal devuelve 403', async () => {
+  const res = await request(app)
+    .get('/prestamos')
+    .set('Authorization', `Bearer ${tokenLector}`);
+  assert.equal(res.status, 403);
+});
+
 test('GET /prestamos: lista con libro y socio poblados', async () => {
   await crearPrestamo({ libro: libroId, socio: socioId });
 
-  const res = await request(app).get(`/prestamos?socio=${socioId}`);
+  const res = await request(app)
+    .get(`/prestamos?socio=${socioId}`)
+    .set('Authorization', `Bearer ${token}`);
 
   assert.equal(res.status, 200);
   assert.equal(res.body.meta.total, 1);
@@ -71,10 +94,11 @@ test('GET /prestamos: lista con libro y socio poblados', async () => {
 
 test('GET /prestamos: filtra por devuelto=false', async () => {
   await crearPrestamo({ libro: libroId, socio: socioId });
+  const auth = { Authorization: `Bearer ${token}` };
 
-  const pendientes = await request(app).get('/prestamos?devuelto=false');
+  const pendientes = await request(app).get('/prestamos?devuelto=false').set(auth);
   assert.equal(pendientes.body.meta.total, 1);
 
-  const devueltos = await request(app).get('/prestamos?devuelto=true');
+  const devueltos = await request(app).get('/prestamos?devuelto=true').set(auth);
   assert.equal(devueltos.body.meta.total, 0);
 });

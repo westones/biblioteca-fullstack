@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { getPrestamos, createPrestamo } from '../controllers/prestamoController.js';
 import { listarPrestamosRules, crearPrestamoRules } from '../validators/prestamoValidators.js';
 import { validate } from '../middlewares/validate.js';
-import { authenticate } from '../middlewares/auth.js';
+import { authenticate, authorize } from '../middlewares/auth.js';
 
 const router = Router();
 
@@ -14,9 +14,11 @@ const router = Router();
  *
  * /prestamos:
  *   get:
- *     summary: Lista préstamos con paginación y filtros
+ *     summary: Lista préstamos con paginación y filtros (solo admin)
  *     description: El libro y el socio vienen poblados con sus datos principales.
  *     tags: [Préstamos]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - { in: query, name: page, schema: { type: integer, minimum: 1, default: 1 } }
  *       - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
@@ -35,8 +37,12 @@ const router = Router();
  *         content:
  *           application/json:
  *             schema: { $ref: '#/components/schemas/ValidationError' }
+ *       401:
+ *         description: Falta el token o no es válido
+ *       403:
+ *         description: El usuario no es administrador
  */
-router.get('/', listarPrestamosRules, validate, getPrestamos);
+router.get('/', authenticate, authorize('admin'), listarPrestamosRules, validate, getPrestamos);
 
 /**
  * @swagger

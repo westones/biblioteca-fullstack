@@ -60,7 +60,9 @@ test('DELETE /libros/:id/cascada: borra el libro y sus préstamos', async () => 
   const libroDespues = await request(app).get(`/libros/${libro.body.libro._id}`);
   assert.equal(libroDespues.status, 404);
 
-  const prestamos = await request(app).get(`/prestamos?socio=${socio.body.socio._id}`);
+  const prestamos = await request(app)
+    .get(`/prestamos?socio=${socio.body.socio._id}`)
+    .set(auth);
   assert.equal(prestamos.status, 200);
   assert.equal(prestamos.body.meta.total, 0);
 });
