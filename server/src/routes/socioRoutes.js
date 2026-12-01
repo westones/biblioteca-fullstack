@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { getSocios, getSocioById, createSocio, updateSocio, deleteSocio } from '../controllers/socioController.js';
 import { listarSociosRules, idSocioRules, crearSocioRules, actualizarSocioRules } from '../validators/socioValidators.js';
 import { validate } from '../middlewares/validate.js';
-import { authenticate } from '../middlewares/auth.js';
+import { authenticate, authorize } from '../middlewares/auth.js';
 
 const router = Router();
 
@@ -14,8 +14,10 @@ const router = Router();
  *
  * /socios:
  *   get:
- *     summary: Lista socios con paginación y filtros
+ *     summary: Lista socios con paginación y filtros (solo admin)
  *     tags: [Socios]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - { in: query, name: page, schema: { type: integer, minimum: 1, default: 1 } }
  *       - { in: query, name: limit, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
@@ -34,15 +36,21 @@ const router = Router();
  *         content:
  *           application/json:
  *             schema: { $ref: '#/components/schemas/ValidationError' }
+ *       401:
+ *         description: Falta el token o no es válido
+ *       403:
+ *         description: El usuario no es administrador
  */
-router.get('/', listarSociosRules, validate, getSocios);
+router.get('/', authenticate, authorize('admin'), listarSociosRules, validate, getSocios);
 
 /**
  * @swagger
  * /socios/{id}:
  *   get:
- *     summary: Obtiene un socio por id
+ *     summary: Obtiene un socio por id (solo admin)
  *     tags: [Socios]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - { in: path, name: id, required: true, schema: { type: string, example: 64b7f1c2a1b2c3d4e5f60719 } }
  *     responses:
@@ -56,19 +64,23 @@ router.get('/', listarSociosRules, validate, getSocios);
  *         content:
  *           application/json:
  *             schema: { $ref: '#/components/schemas/ValidationError' }
+ *       401:
+ *         description: Falta el token o no es válido
+ *       403:
+ *         description: El usuario no es administrador
  *       404:
  *         description: Socio no encontrado
  *         content:
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.get('/:id', idSocioRules, validate, getSocioById);
+router.get('/:id', authenticate, authorize('admin'), idSocioRules, validate, getSocioById);
 
 /**
  * @swagger
  * /socios:
  *   post:
- *     summary: Crea un socio
+ *     summary: Crea un socio (solo admin)
  *     description: El código de socio se genera solo.
  *     tags: [Socios]
  *     security:
@@ -104,13 +116,13 @@ router.get('/:id', idSocioRules, validate, getSocioById);
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.post('/', authenticate, crearSocioRules, validate, createSocio);
+router.post('/', authenticate, authorize('admin'), crearSocioRules, validate, createSocio);
 
 /**
  * @swagger
  * /socios:
  *   put:
- *     summary: Actualiza un socio
+ *     summary: Actualiza un socio (solo admin)
  *     tags: [Socios]
  *     security:
  *       - bearerAuth: []
@@ -145,13 +157,13 @@ router.post('/', authenticate, crearSocioRules, validate, createSocio);
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.put('/', authenticate, actualizarSocioRules, validate, updateSocio);
+router.put('/', authenticate, authorize('admin'), actualizarSocioRules, validate, updateSocio);
 
 /**
  * @swagger
  * /socios/{id}:
  *   delete:
- *     summary: Borra un socio
+ *     summary: Borra un socio (solo admin)
  *     tags: [Socios]
  *     security:
  *       - bearerAuth: []
@@ -176,6 +188,6 @@ router.put('/', authenticate, actualizarSocioRules, validate, updateSocio);
  *           application/json:
  *             schema: { $ref: '#/components/schemas/Error' }
  */
-router.delete('/:id', authenticate, idSocioRules, validate, deleteSocio);
+router.delete('/:id', authenticate, authorize('admin'), idSocioRules, validate, deleteSocio);
 
 export default router;

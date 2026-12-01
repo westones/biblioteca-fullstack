@@ -8,6 +8,7 @@
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
     "seed": "node src/scripts/seed.js",
+    "crear-admin": "node src/scripts/crearAdmin.js",
     "test": "node --test test/*.test.js test/unit/*.test.js",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include='src/**/*.js' test/*.test.js test/unit/*.test.js",
     "slowdown": "node src/scripts/slowdown.js"

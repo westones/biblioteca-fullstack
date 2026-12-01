@@ -28,7 +28,11 @@ after(async () => {
 });
 
 test('DELETE /libros/:id/cascada: borra el libro y sus préstamos', async () => {
-  const { token } = await crearUsuario({ username: 'cascada', email: 'cascada@example.com' });
+  const { token } = await crearUsuario({
+    username: 'cascada',
+    email: 'cascada@example.com',
+    role: 'admin',
+  });
   const auth = { Authorization: `Bearer ${token}` };
 
   const libro = await request(app).post('/libros').set(auth).send({

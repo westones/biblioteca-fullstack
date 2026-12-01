@@ -16,11 +16,20 @@ const socio = {
 };
 
 let token;
+let tokenLector;
 
 before(conectar);
 beforeEach(async () => {
   await limpiar();
-  ({ token } = await crearUsuario({ username: 'soc_uno', email: 'soc@example.com' }));
+  ({ token } = await crearUsuario({
+    username: 'soc_admin',
+    email: 'admin@socios.test',
+    role: 'admin',
+  }));
+  ({ token: tokenLector } = await crearUsuario({
+    username: 'soc_lector',
+    email: 'lector@socios.test',
+  }));
 });
 after(desconectar);
 
@@ -30,6 +39,16 @@ const crearSocio = (datos = socio) =>
 test('POST /socios: sin token devuelve 401', async () => {
   const res = await request(app).post('/socios').send(socio);
   assert.equal(res.status, 401);
+});
+
+test('POST /socios: un usuario normal devuelve 403', async () => {
+  const res = await request(app)
+    .post('/socios')
+    .set('Authorization', `Bearer ${tokenLector}`)
+    .send(socio);
+
+  assert.equal(res.status, 403);
+  assert.equal(res.body.msg, 'No tienes permisos para esta acción');
 });
 
 test('POST /socios: crea el socio con código generado', async () => {
@@ -59,11 +78,23 @@ test('POST /socios: datos inválidos devuelven 400 con los campos', async () => 
   assert.ok(campos.includes('telefono'));
 });
 
+test('GET /socios: sin token devuelve 401', async () => {
+  const res = await request(app).get('/socios');
+  assert.equal(res.status, 401);
+});
+
+test('GET /socios: un usuario normal devuelve 403', async () => {
+  const res = await request(app).get('/socios').set('Authorization', `Bearer ${tokenLector}`);
+  assert.equal(res.status, 403);
+});
+
 test('GET /socios: filtra por tipo y pagina', async () => {
   await crearSocio();
   await crearSocio({ ...socio, nombre: 'Pablo', email: 'pablo@example.com', tipo: 'profesor' });
 
-  const res = await request(app).get('/socios?tipo=profesor');
+  const res = await request(app)
+    .get('/socios?tipo=profesor')
+    .set('Authorization', `Bearer ${token}`);
 
   assert.equal(res.status, 200);
   assert.equal(res.body.meta.total, 1);
@@ -73,11 +104,15 @@ test('GET /socios: filtra por tipo y pagina', async () => {
 test('GET /socios/:id: devuelve el socio y 404 si no existe', async () => {
   const creado = await crearSocio();
 
-  const encontrado = await request(app).get(`/socios/${creado.body.socio._id}`);
+  const encontrado = await request(app)
+    .get(`/socios/${creado.body.socio._id}`)
+    .set('Authorization', `Bearer ${token}`);
   assert.equal(encontrado.status, 200);
   assert.equal(encontrado.body.email, socio.email);
 
-  const inexistente = await request(app).get('/socios/64b7f3c2f1a2b3c4d5e6f7a8');
+  const inexistente = await request(app)
+    .get('/socios/64b7f3c2f1a2b3c4d5e6f7a8')
+    .set('Authorization', `Bearer ${token}`);
   assert.equal(inexistente.status, 404);
 });
 
@@ -102,6 +137,8 @@ test('DELETE /socios/:id: borra y devuelve 204', async () => {
   const res = await request(app).delete(`/socios/${id}`).set('Authorization', `Bearer ${token}`);
   assert.equal(res.status, 204);
 
-  const comprobacion = await request(app).get(`/socios/${id}`);
+  const comprobacion = await request(app)
+    .get(`/socios/${id}`)
+    .set('Authorization', `Bearer ${token}`);
   assert.equal(comprobacion.status, 404);
 });
