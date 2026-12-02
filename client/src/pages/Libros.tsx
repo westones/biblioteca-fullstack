@@ -12,6 +12,7 @@ import { TituloPagina } from '../components/TituloPagina'
 import { Vacio } from '../components/Vacio'
 import { useDebouncedValue } from '../hooks/useDebouncedValue'
 import { useGet } from '../hooks/useGet'
+import { useMutation } from '../hooks/useMutation'
 import { eliminarLibro } from '../services/libros'
 import type { Libro, Listado } from '../types/api'
 
@@ -21,9 +22,8 @@ export function Libros() {
   const busqueda = useDebouncedValue(texto, 400)
   const ruta = busqueda ? `/libros?q=${encodeURIComponent(busqueda)}` : '/libros'
   const { data, loading, error, recargar } = useGet<Listado<Libro>>(ruta)
+  const { saving: borrando, error: errorBorrado, run } = useMutation()
   const [aEliminar, setAEliminar] = useState<Libro | null>(null)
-  const [borrando, setBorrando] = useState(false)
-  const [errorBorrado, setErrorBorrado] = useState<string | null>(null)
   const libros = data?.data ?? []
   const total = data?.meta.total ?? 0
 
@@ -34,18 +34,12 @@ export function Libros() {
   const eliminar = async () => {
     if (!aEliminar) return
 
-    setBorrando(true)
-    setErrorBorrado(null)
-
     try {
-      await eliminarLibro(aEliminar._id)
+      await run(() => eliminarLibro(aEliminar._id))
       setAEliminar(null)
       recargar()
-    } catch (err) {
-      setErrorBorrado(err instanceof Error ? err.message : 'No se pudo eliminar el libro')
+    } catch {
       setAEliminar(null)
-    } finally {
-      setBorrando(false)
     }
   }
 

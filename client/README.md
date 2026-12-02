@@ -26,12 +26,20 @@ La app queda en `http://localhost:5173`. El backend tiene que estar en `http://l
 
 - `/panel`: resumen de la biblioteca, accesos rápidos y últimos libros.
 - `/libros`, `/libros/nuevo`, `/libros/:id/editar`: CRUD de libros.
-- `/socios`, `/socios/nuevo`, `/socios/:id/editar`: CRUD de socios (**solo administración**).
+- `/socios`, `/socios/nuevo`, `/socios/:id/editar`: CRUD de socios con búsqueda por nombre
+  (**solo administración**).
 - `/perfil`: datos del usuario autenticado.
 
 El menú lateral muestra Socios únicamente cuando el usuario tiene rol `admin`. La ruta también está
 protegida en el cliente, y el backend responde `401` sin sesión y `403` a un usuario que no sea
 administrador.
+
+## Hooks
+
+- `useGet`: consulta GET con `loading`, `error`, `AbortController` y `recargar`.
+- `useDebouncedValue`: retrasa 400 ms el texto de búsqueda antes de pedir el listado.
+- `useMutation`: centraliza el estado de guardado y el error de las operaciones privadas. Lo usan
+  los formularios de alta y edición y los borrados con confirmación.
 
 ## Cuentas de prueba
 

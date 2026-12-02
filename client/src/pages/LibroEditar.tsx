@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { Aviso } from '../components/Aviso'
 import { FormularioLibro } from '../components/FormularioLibro'
@@ -6,6 +5,7 @@ import { Texto } from '../components/Texto'
 import { TituloPagina } from '../components/TituloPagina'
 import { Volver } from '../components/Volver'
 import { useGet } from '../hooks/useGet'
+import { useMutation } from '../hooks/useMutation'
 import { actualizarLibro } from '../services/libros'
 import type { DatosLibro, Libro } from '../types/api'
 
@@ -13,22 +13,16 @@ export function LibroEditar() {
   const { id } = useParams()
   const navigate = useNavigate()
   const { data: libro, loading, error: errorCarga } = useGet<Libro>(`/libros/${id}`)
-  const [enviando, setEnviando] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const { saving, error, run } = useMutation()
 
   const guardar = async (datos: DatosLibro) => {
     if (!id) return
 
-    setEnviando(true)
-    setError(null)
-
     try {
-      await actualizarLibro(id, datos)
+      await run(() => actualizarLibro(id, datos))
       navigate('/libros')
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'No se pudo guardar el libro')
-    } finally {
-      setEnviando(false)
+    } catch {
+      // El hook ya dejó el mensaje para el formulario
     }
   }
 
@@ -44,7 +38,7 @@ export function LibroEditar() {
           <Texto>Corrige lo que haga falta y guarda los cambios.</Texto>
           <FormularioLibro
             inicial={libro}
-            enviando={enviando}
+            enviando={saving}
             error={error}
             textoBoton="Guardar cambios"
             onGuardar={guardar}
